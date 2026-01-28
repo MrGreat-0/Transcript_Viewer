@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-title">
+                📄 Call Interaction Report
+            </div>
+            <div class="header-subtitle" id="headerSubtitle">Loading report...</div>
+        </div>
+
+        <div id="errorContainer"></div>
+
+        <div id="callDetailsCard" class="card" style="display: none;">
+            <div class="card-title">Call Details</div>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Call Type</div>
+                    <div class="detail-value" id="callType">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Duration</div>
+                    <div class="detail-value" id="duration">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Call Status</div>
+                    <div class="detail-value" id="callStatus">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Owner</div>
+                    <div class="detail-value" id="ownerName">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Customer</div>
+                    <div class="detail-value" id="customerName">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Recording</div>
+                    <div class="detail-value" id="recording">-</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="transcriptCard" class="card" style="display: none;">
+            <div class="card-title">Conversation Transcript</div>
+            <div class="chat-container" id="chatContainer">
+                <div class="loading">Loading conversation...</div>
+            </div>
+        </div>
+
+        <div id="summaryCard" class="card" style="display: none;">
+            <div class="card-title">Summary</div>
+            <div class="summary-box" id="summaryContent">
+                No summary available.
+            </div>
+        </div>
+    </div>
+
+     <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
+    <script src="./widget.js"></script>
+
+</body>
+
+</html>
