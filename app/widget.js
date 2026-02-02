@@ -47,6 +47,16 @@
             });
         }
 
+function formatDate(dateString) {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { 
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
         function renderChat(messages) {
             const chatContainer = document.getElementById('chatContainer');
             
@@ -98,6 +108,7 @@
             document.getElementById('callStatus').innerHTML = getStatusBadge(callData.call_status || data.call_status || callData.status || data.status);
             document.getElementById('ownerName').textContent = data.owner_name || callData.owner_name || '-';
             document.getElementById('customerName').textContent = data.full_name || callData.full_name || data.customer_name || callData.customer_name || '-';
+            document.getElementById('dueDate').textContent = formatDate(data.due_date || data.Due_Date);
             
             // Recording
             const recordingEl = document.getElementById('recording');
@@ -151,8 +162,9 @@
 
                 console.log("CRM Response:", response);
                 
-                const description = response.data[0].Description;
-                
+                const taskData = response.data[0];
+const description = taskData.Description;
+             
                 // Try to parse the description
                 let body;
                 try {
@@ -175,6 +187,13 @@
 
                 console.log("Parsed body:", body);
                 console.log("Call messages:", body.call_messages);
+
+                
+// Add due date from task to body if not already present
+if (!body.due_date && !body.Due_Date) {
+    body.due_date = taskData.Due_Date;
+}
+   
 
                 // Update header
                 const customerName = body.full_name || (body.call_data && body.call_data.full_name) || 'Customer';
